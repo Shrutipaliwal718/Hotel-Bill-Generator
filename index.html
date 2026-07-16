@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking</title>
+    <link rel="stylesheet" href="./hotel.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <h1 class="hotel d-flex justify-content-center"> Hotel Bill Generator! </h1>
+    <section class="display-sec  mx-2">
+        <div class="container col-12 col-md-4 pt-3">
+            <h2 class="booking d-flex pt-4">Book your room!</h2>
+            <div class="info pt-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <label class="mb-0 fw-semibold"> Name </label>
+                    <input type="text" class="name mb-0 fw-semibold" id="name">
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <label class="mb-0 fw-semibold"> Mobile </label>
+                    <input type="text" class="name mb-0 fw-semibold" id="contact">
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center  mt-3">
+                    <label class="mb-0 fw-semibold"> Age </label>
+                    <input type="text" class="name mb-0 fw-semibold" id="age">
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center  mt-3">
+                    <label class="mb-0 fw-semibold"> Address </label>
+                    <input type="text" class="name mb-0 fw-semibold" id="address">
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center  mt-3">
+                    <label class="mb-0 fw-semibold"> Gender </label>
+                    <select class="gender mb-0 fw-semibold" id="gender">
+                        <option value="select">--Select--</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-0 mt-3">
+                    <label class="mb-0 fw-semibold">Room </label>
+                    <select class="gender mb-0 fw-semibold" id="room">
+                        <option value="select"> --Select--</option>
+                        <option value="bronze">Bronze Room</option>
+                        <option value="silver">Silver Room</option>
+                        <option value="gold">Gold Room</option>
+                    </select>
+                </div>
+                <br>
+                <div class="d-flex justify-content-between align-items-center mt-0">
+                    <label class="mb-0 fw-semibold"> No. of days </label>
+                    <input type="number" class="name mb-0 fw-semibold" id="days">
+                </div>
+            </div>
+            <div class="d-flex justify-content-center mt-4 pt-2">
+                <button class="button" onclick="booking()">Submit</button>
+            </div>
+        </div>
+
+        <div class="container col-12 col-md-4 pt-3" id="show_result" style="position: relative;">
+            <div style="position: absolute; top: 2%; left: 90%;" onclick="PrintContent()">
+                <img src="./Print (2).png" alt="print">
+            </div>
+            <div id="final_print">
+                <h2 class=" booking-1 d-flex pt-4">Booking Confirmation!</h2>
+                <div class="info pt-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label class="mb-4 fw-semibold">Guest Name :-</label>
+                        <p id="show_name" class="mb-4 fw-semibold"> </p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label class="mb-4 fw-semibold"> Contact No. :- </label>
+                        <p id="show_contact" class="mb-4 fw-semibold"></p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label class="mb-4 fw-semibold"> Age :- </label>
+                        <p id="show_age" class="mb-4 fw-semibold"></p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label class="mb-4 fw-semibold"> Room Type :- </label>
+                        <p id="show_room" class="mb-4 fw-semibold"></p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label class="mb-4 fw-semibold"> No. of days :-</label>
+                        <p id="show_days" class="mb-4 fw-semibold"></p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label class="mb-4 fw-semibold"> Booking amount :- </label>
+                        <p id="show_amount" class="mb-4 fw-semibold"></p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label class="mb-4 fw-semibold"> GST :- </label>
+                        <p id="show_gst" class="mb-4 fw-semibold"> 18%</p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label class="mb-4 fw-semibold"> Total Amount :- </label>
+                        <p id="show_total" class="mb-4 fw-semibold"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
