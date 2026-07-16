@@ -142,3 +142,14 @@ body {
     box-shadow: 0 20 10px rgba(0, 255, 0, 0.7);
     letter-spacing: 1px;
 }
+
+@media print {
+    body {
+        background: white !important;
+    }
+
+    .bill-container {
+        background: white !important;
+        box-shadow: none !important;
+    }
+}
